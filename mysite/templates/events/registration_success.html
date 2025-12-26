@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="width: 100%; max-width: 600px; margin: 2rem auto; text-align: center;">
+    <h2 style="color: #64c8ff;">Registration Successful! ✓</h2>
+    
+    <div style="background: rgba(100, 200, 255, 0.1); padding: 2rem; border-radius: 8px; margin: 1.5rem 0;">
+        <p style="font-size: 1.1rem; margin-bottom: 1rem;">
+            Thank you for registering, <strong>{{ registration.name }}</strong>!
+        </p>
+        
+        <p style="color: #aaa; margin-bottom: 1.5rem;">
+            A confirmation ticket has been sent to <strong>{{ registration.email }}</strong>
+        </p>
+        
+        <div style="text-align: left; background: rgba(50, 80, 150, 0.1); padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem;">
+            <h4 style="margin-bottom: 1rem; color: #64c8ff;">Registration Details:</h4>
+            <p><strong>Event:</strong> {{ event.title }}</p>
+            <p><strong>Name:</strong> {{ registration.name }}</p>
+            <p><strong>Age:</strong> {{ registration.age }}</p>
+            <p><strong>Mobile:</strong> {{ registration.mobile }}</p>
+            <p><strong>Email:</strong> {{ registration.email }}</p>
+            <p><strong>Registered on:</strong> {{ registration.registered_at }}</p>
+        </div>
+        
+        <p style="color: #aaa; font-size: 0.9rem;">
+            Please check your email for the confirmation ticket and event details.
+        </p>
+    </div>
+    
+    <p style="margin-top: 2rem;">
+        <a href="/" class="btn btn-primary">← Back to Events</a>
+    </p>
+</div>
+{% endblock %}

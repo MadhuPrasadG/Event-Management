@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #4a90e2; color: white; padding: 20px; text-align: center; border-radius: 8px 8px 0 0; }
+        .content { background: #f5f5f5; padding: 20px; border-radius: 0 0 8px 8px; }
+        .event-details { background: white; padding: 15px; margin: 15px 0; border-left: 4px solid #4a90e2; }
+        .registration-details { background: white; padding: 15px; margin: 15px 0; border-left: 4px solid #64c8ff; }
+        .detail-row { margin: 8px 0; }
+        .detail-label { font-weight: bold; color: #4a90e2; }
+        .footer { text-align: center; color: #999; font-size: 0.9em; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Registration Confirmation</h1>
+        </div>
+        
+        <div class="content">
+            <p>Hi <strong>{{ name }}</strong>,</p>
+            
+            <p>Thank you for registering for our event! Below are your registration details:</p>
+            
+            <div class="event-details">
+                <h3 style="margin-top: 0; color: #4a90e2;">Event Details</h3>
+                <div class="detail-row">
+                    <span class="detail-label">Event:</span> {{ event.title }}
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Date:</span> {{ event.date }}
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Time:</span> {{ event.time }}
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Location:</span> {{ event.location }}
+                </div>
+            </div>
+            
+            <div class="registration-details">
+                <h3 style="margin-top: 0; color: #64c8ff;">Your Registration Details</h3>
+                <div class="detail-row">
+                    <span class="detail-label">Name:</span> {{ registration.name }}
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Age:</span> {{ registration.age }}
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Mobile:</span> {{ registration.mobile }}
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Email:</span> {{ registration.email }}
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Registration ID:</span> {{ registration.id }}
+                </div>
+            </div>
+            
+            <p>Please save this confirmation for your records. We look forward to seeing you at the event!</p>
+            
+            <p>If you have any questions or need to modify your registration, please feel free to contact us.</p>
+            
+            <div class="footer">
+                <p>Best regards,<br>Event Management Team</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

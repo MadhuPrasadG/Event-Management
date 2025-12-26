@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Admin Login</h2>
+
+{% if error %}
+  <div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+<form method="post" style="width: 100%; max-width: 400px;">
+    {% csrf_token %}
+    
+    <div class="mb-3" style="text-align: left;">
+        <label for="id_username" class="form-label">Admin Username:</label>
+        <input type="text" id="id_username" name="username" class="form-control" placeholder="Enter admin username" required>
+    </div>
+
+    <div class="mb-3" style="text-align: left;">
+        <label for="id_password" class="form-label">Admin Password:</label>
+        <input type="password" id="id_password" name="password" class="form-control" placeholder="Enter admin password" required>
+    </div>
+
+    <button type="submit" class="btn btn-warning" style="width: 100%; margin-bottom: 1rem;">Login as Admin</button>
+</form>
+
+    <p style="text-align:center; margin-top:0.5rem;"><a href="/password-reset/">Forgot password?</a></p>
+
+    <p style="text-align: center;">
+        <a href="/login/" style="color: #64c8ff;">← Back to Login Options</a>
+    </p>
+{% endblock %}

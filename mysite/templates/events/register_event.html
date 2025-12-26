@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="width: 100%; max-width: 500px; margin: 2rem auto;">
+    <h2>Register for Event</h2>
+    <h3 style="color: #64c8ff; margin-bottom: 1.5rem;">{{ event.title }}</h3>
+    
+    <p style="margin-bottom: 1rem; color: #aaa;">
+        <strong>Date:</strong> {{ event.date }}<br>
+        <strong>Time:</strong> {{ event.time }}<br>
+        <strong>Location:</strong> {{ event.location }}
+    </p>
+    
+    {% if form.non_field_errors %}
+        <div class="alert alert-danger">
+            {% for error in form.non_field_errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        {% for field in form %}
+            <div class="mb-3">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.errors %}
+                    <div class="alert alert-danger" style="margin-top: 0.5rem;">
+                        {{ field.errors }}
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Register</button>
+    </form>
+    
+    <p style="margin-top: 1.5rem; text-align: center;">
+        <a href="/" style="color: #64c8ff;">← Back to Events</a>
+    </p>
+</div>
+{% endblock %}

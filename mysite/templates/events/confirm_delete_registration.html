@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="width: 100%; max-width: 500px; margin: 2rem auto; text-align: center;">
+    <h2 style="color: #ff6b6b;">Confirm Delete</h2>
+    
+    <div style="background: rgba(255, 107, 107, 0.1); padding: 2rem; border-radius: 8px; margin: 1.5rem 0;">
+        <p style="font-size: 1.1rem; margin-bottom: 1rem;">
+            Are you sure you want to cancel your registration for:
+        </p>
+        <p style="font-size: 1.2rem; color: #64c8ff; font-weight: bold; margin-bottom: 1.5rem;">
+            {{ registration.event.title }}
+        </p>
+        
+        <p style="color: #aaa; margin-bottom: 1.5rem;">
+            This action cannot be undone.
+        </p>
+        
+        <form method="post" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger" style="margin-right: 0.5rem;">Delete Registration</button>
+        </form>
+        <a href="/my-registrations/" class="btn btn-secondary">Cancel</a>
+    </div>
+</div>
+{% endblock %}

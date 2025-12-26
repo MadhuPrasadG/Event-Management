@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Add New Event</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <input type="text" name="title"
+           class="form-control mb-2"
+           placeholder="Event Title">
+
+    <textarea name="description"
+              class="form-control mb-2"
+              placeholder="Description"></textarea>
+
+    <input type="date" name="date"
+           class="form-control mb-2">
+
+    <input type="time" name="time"
+           class="form-control mb-2">
+
+    <input type="text" name="location"
+           class="form-control mb-2"
+           placeholder="Location">
+
+    <button class="btn btn-success">
+        Save Event
+    </button>
+</form>
+
+{% endblock %}

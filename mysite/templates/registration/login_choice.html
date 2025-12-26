@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Welcome to Event Management</h2>
+
+<p style="text-align: center; margin-bottom: 2rem; color: #aaa;">Select your login type</p>
+
+<div style="display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; width: 100%; max-width: 600px; margin: 0 auto;">
+    
+    <!-- User Login Option -->
+    <div style="flex: 1; min-width: 200px; padding: 2rem; border: 2px solid rgba(100, 200, 255, 0.3); border-radius: 8px; text-align: center; background: rgba(50, 80, 150, 0.1);">
+        <h3 style="margin-bottom: 1rem; color: #64c8ff;">👤 User</h3>
+        <p style="margin-bottom: 1.5rem; color: #ccc;">Login as a customer to browse and register for events</p>
+        <a href="/user-login/" class="btn btn-primary" style="width: 100%;">User Login</a>
+    </div>
+
+    <!-- Admin login removed from public choice to keep it secret -->
+
+</div>
+
+<p style="margin-top: 2rem; text-align: center;">Don't have an account? <a href="/signup/" style="color: #64c8ff;">Signup here</a></p>
+{% endblock %}

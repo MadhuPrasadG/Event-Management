@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="width: 100%; max-width: 500px; margin: 2rem auto; text-align: center;">
+    <h2 style="color: #64c8ff;">Registration Cancelled ✓</h2>
+    
+    <div style="background: rgba(100, 200, 255, 0.1); padding: 2rem; border-radius: 8px; margin: 1.5rem 0;">
+        <p style="font-size: 1.1rem; margin-bottom: 1rem;">
+            Your registration has been successfully cancelled.
+        </p>
+        <p style="color: #aaa; margin-bottom: 1.5rem;">
+            <strong>{{ event_title }}</strong>
+        </p>
+        
+        <p style="color: #aaa; margin-bottom: 1.5rem;">
+            You can register again for this event anytime.
+        </p>
+    </div>
+    
+    <p style="margin-top: 2rem;">
+        <a href="/my-registrations/" class="btn btn-primary">Back to My Registrations</a>
+    </p>
+</div>
+{% endblock %}

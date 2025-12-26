@@ -1,0 +1,11 @@
+Admin path has been moved to a secret URL to avoid public exposure.
+
+Current admin URL (local): http://127.0.0.1:8000/manage-7f3c2b9a4d/
+
+To change the admin path, set the environment variable `ADMIN_URL` then restart the dev server.
+Example (zsh):
+
+export ADMIN_URL=manage-yournewtoken
+python3 manage.py runserver 127.0.0.1:8000
+
+Important: Do NOT commit your real admin token to a public repository. Keep this file secure.

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+        {% load static %}
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Event Management</title>
+
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- Background styles -->
+        <link href="{% static 'css/bg.css' %}" rel="stylesheet">
+</head>
+
+<body>
+
+    <div id="bg"></div>
+
+    <div class="content-overlay container mt-4">
+        {% if user.is_authenticated %}
+        <nav class="mb-3">
+                <a href="/" class="btn btn-outline-primary">Home</a>
+                <a href="/my-registrations/" class="btn btn-outline-info">My Registrations</a>
+                {% if user.is_staff %}
+                <a href="/add/" class="btn btn-outline-success">Add Event</a>
+                {% endif %}
+                <a href="/logout/" class="btn btn-outline-danger">Logout</a>
+        </nav>
+
+        <hr>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <!-- Three.js and background script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+    <script src="{% static 'js/bg.js' %}"></script>
+</body>
+</html>

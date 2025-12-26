@@ -1,0 +1,23 @@
+Hi {{ name }},
+
+Thank you for registering for our event!
+
+Event Details:
+- Event: {{ event.title }}
+- Date: {{ event.date }}
+- Time: {{ event.time }}
+- Location: {{ event.location }}
+
+Your Registration Details:
+- Name: {{ registration.name }}
+- Age: {{ registration.age }}
+- Mobile: {{ registration.mobile }}
+- Email: {{ registration.email }}
+- Registration ID: {{ registration.id }}
+
+Please save this confirmation for your records. We look forward to seeing you at the event!
+
+If you have any questions, feel free to contact us.
+
+Best regards,
+Event Management Team

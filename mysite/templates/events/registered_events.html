@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="width: 100%; max-width: 800px; margin: 2rem auto;">
+    <h2>My Registered Events</h2>
+    
+    {% if registrations %}
+        <p style="color: #aaa; margin-bottom: 1.5rem;">You have registered for {{ registrations|length }} event(s).</p>
+        
+        {% for registration in registrations %}
+            <div class="card mb-3 p-3" style="border-left: 4px solid #64c8ff;">
+                <div style="display: flex; justify-content: space-between; align-items: start;">
+                    <div style="flex: 1;">
+                        <h4 style="margin: 0 0 0.5rem 0; color: #64c8ff;">{{ registration.event.title }}</h4>
+                        <p style="margin: 0.5rem 0; color: #aaa;">{{ registration.event.description }}</p>
+                        
+                        <div style="margin: 1rem 0; padding: 1rem; background: rgba(50, 80, 150, 0.1); border-radius: 6px;">
+                            <p style="margin: 0.3rem 0;"><strong>Date:</strong> {{ registration.event.date }}</p>
+                            <p style="margin: 0.3rem 0;"><strong>Time:</strong> {{ registration.event.time }}</p>
+                            <p style="margin: 0.3rem 0;"><strong>Location:</strong> {{ registration.event.location }}</p>
+                        </div>
+                        
+                        <div style="margin: 1rem 0; padding: 1rem; background: rgba(100, 200, 255, 0.1); border-radius: 6px;">
+                            <p style="margin: 0.3rem 0;"><strong>Your Name:</strong> {{ registration.name }}</p>
+                            <p style="margin: 0.3rem 0;"><strong>Age:</strong> {{ registration.age }}</p>
+                            <p style="margin: 0.3rem 0;"><strong>Mobile:</strong> {{ registration.mobile }}</p>
+                            <p style="margin: 0.3rem 0;"><strong>Email:</strong> {{ registration.email }}</p>
+                            <p style="margin: 0.3rem 0;"><strong>Registered:</strong> {{ registration.registered_at|date:"M d, Y H:i" }}</p>
+                        </div>
+                        
+                        <div style="margin-top: 1rem;">
+                            <a href="/delete-registration/{{ registration.id }}/" class="btn btn-danger btn-sm">Delete Registration</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div style="padding: 2rem; text-align: center; background: rgba(100, 200, 255, 0.1); border-radius: 8px;">
+            <p style="color: #aaa; font-size: 1.1rem;">You haven't registered for any events yet.</p>
+            <p style="margin-top: 1rem;">
+                <a href="/" class="btn btn-primary">Browse Events</a>
+            </p>
+        </div>
+    {% endif %}
+    
+    <p style="margin-top: 2rem;">
+        <a href="/" style="color: #64c8ff;">← Back to Events</a>
+    </p>
+</div>
+{% endblock %}
